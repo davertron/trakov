@@ -1,0 +1,294 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+h1 {
+  color: #333;
+  margin: 0;
+}
+
+.filters-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.level-input-container,
+.zone-filter-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-input-container label,
+.zone-filter-container label {
+  color: #666;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.level-input {
+  padding: 8px 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  width: 120px;
+  transition: border-color 0.2s ease;
+}
+
+.level-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.level-input::placeholder {
+  color: #999;
+}
+
+.zone-select {
+  padding: 8px 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  background-color: white;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  min-width: 140px;
+}
+
+.zone-select:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.zone-select:hover {
+  border-color: #bbb;
+}
+
+.tasks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.task-box {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.task-box:hover {
+  border-color: #4a90e2;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.task-name {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  min-width: 200px;
+}
+
+.task-trader {
+  color: #666;
+  font-size: 0.9em;
+  padding: 4px 12px;
+  background-color: #f0f0f0;
+  border-radius: 12px;
+}
+
+.expand-icon {
+  color: #4a90e2;
+  font-size: 0.8em;
+  user-select: none;
+}
+
+.task-details {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+.task-section {
+  margin-bottom: 16px;
+}
+
+.task-section:last-child {
+  margin-bottom: 0;
+}
+
+.task-section h4 {
+  margin: 0 0 8px 0;
+  color: #555;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.task-section ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.task-section li {
+  margin: 4px 0;
+  color: #666;
+}
+
+.kappa-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: #ff6b6b;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.objectives-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.objective-item {
+  background-color: #f9f9f9;
+  border-left: 3px solid #4a90e2;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 4px;
+}
+
+.objective-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.objective-type {
+  text-transform: uppercase;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: #4a90e2;
+  background-color: #e3f2fd;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.optional-badge {
+  font-size: 0.75em;
+  color: #ff9800;
+  background-color: #fff3e0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.objective-description {
+  margin: 8px 0;
+  color: #333;
+  font-weight: 500;
+}
+
+.objective-maps,
+.objective-items,
+.objective-targets,
+.objective-count {
+  margin-top: 8px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.objective-items ul {
+  margin-top: 4px;
+  list-style: disc;
+}
+
+.task-section a {
+  color: #4a90e2;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.task-section a:hover {
+  color: #357abd;
+  text-decoration: underline;
+}
+
+.requirement-status {
+  color: #999;
+  font-size: 0.9em;
+  font-style: italic;
+}
+
+.level-requirement {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: #4a90e2;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.9em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.level-requirement strong {
+  margin-right: 6px;
+}
+
+.no-tasks-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-size: 1.1em;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
