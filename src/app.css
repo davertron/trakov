@@ -9,11 +9,9 @@ body {
 
 .app-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 16px;
+  margin-bottom: 20px;
 }
 
 h1 {
@@ -43,11 +41,11 @@ h1 {
 }
 
 .level-input {
-  padding: 8px 12px;
+  padding: 8px 8px;
   border: 2px solid #ddd;
   border-radius: 6px;
   font-size: 1em;
-  width: 120px;
+  width: 50px;
   transition: border-color 0.2s ease;
 }
 
@@ -81,12 +79,103 @@ h1 {
   border-color: #bbb;
 }
 
+.show-completed-container {
+  display: flex;
+  align-items: center;
+}
+
+.show-completed-container label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #666;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.show-completed-checkbox {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.reset-completed-button {
+  padding: 8px 16px;
+  border: 2px solid #e74c3c;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 500;
+  background-color: white;
+  color: #e74c3c;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-completed-button:hover {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.reset-completed-button:focus {
+  outline: none;
+  border-color: #c0392b;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+}
+
+.reset-completed-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #ccc;
+  color: #999;
+}
+
+.reset-completed-button:disabled:hover {
+  background-color: white;
+  color: #999;
+}
+
 .tasks-container {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 24px;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+.trader-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trader-group-header {
+  color: #333;
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 0;
+  padding: 12px 0 8px 0;
+  border-bottom: 2px solid #4a90e2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.trader-name {
+  flex: 1;
+}
+
+.trader-image {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  margin-left: 16px;
+}
+
+.trader-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .task-box {
@@ -100,9 +189,19 @@ h1 {
 }
 
 .task-box:hover {
-  border-color: #4a90e2;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.task-box.task-completed {
+  opacity: 0.7;
+  background-color: #f0f8f0;
+  border-color: #4caf50;
+}
+
+.task-box.task-failed {
+  opacity: 0.7;
+  background-color: #fff0f0;
+  border-color: #f44336;
 }
 
 .task-header {
@@ -113,13 +212,74 @@ h1 {
   flex-wrap: wrap;
 }
 
+.task-title-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+
 .task-name {
   margin: 0;
   font-size: 1.2em;
   font-weight: 600;
   color: #333;
   flex: 1;
-  min-width: 200px;
+}
+
+.wiki-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.wiki-link-icon:hover {
+  color: #4a90e2;
+}
+
+.wiki-link-icon svg {
+  display: block;
+}
+
+.task-completion-checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin: 0;
+}
+
+.task-completion-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.completed-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: #4caf50;
+  color: white;
+  border-radius: 10px;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.failed-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: #f44336;
+  color: white;
+  border-radius: 10px;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .task-trader {
@@ -177,17 +337,6 @@ h1 {
 .task-section li {
   margin: 4px 0;
   color: #666;
-}
-
-.kappa-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  background-color: #ff6b6b;
-  color: white;
-  border-radius: 12px;
-  font-size: 0.85em;
-  font-weight: 600;
-  margin: 0;
 }
 
 .objectives-list {
@@ -261,25 +410,332 @@ h1 {
   text-decoration: underline;
 }
 
+.task-requirements-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.task-requirements-section:hover {
+  background-color: #f9f9f9;
+  margin-left: -16px;
+  margin-right: -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-radius: 4px;
+}
+
+.task-requirements-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.task-requirements-header h4 {
+  margin: 0;
+  color: #555;
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.requirements-expand-icon {
+  color: #4a90e2;
+  font-size: 0.8em;
+  user-select: none;
+}
+
+.task-requirements-list {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+  list-style: disc;
+  animation: slideDown 0.3s ease;
+}
+
+.task-requirements-list li {
+  margin: 4px 0;
+  color: #666;
+}
+
 .requirement-status {
   color: #999;
   font-size: 0.9em;
   font-style: italic;
 }
 
-.level-requirement {
+.task-badges-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.level-badge {
   display: inline-block;
   padding: 6px 14px;
   background-color: #4a90e2;
   color: white;
   border-radius: 12px;
-  font-size: 0.9em;
+  font-size: 0.75em;
   font-weight: 600;
-  margin: 0;
 }
 
-.level-requirement strong {
-  margin-right: 6px;
+.map-container {
+  margin-top: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #fafafa;
+}
+
+.map-instructions {
+  font-size: 0.85em;
+  color: #666;
+  margin: 0 0 12px 0;
+  padding: 8px 12px;
+  background-color: #f0f7ff;
+  border-left: 3px solid #4a90e2;
+  border-radius: 4px;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.9em;
+}
+
+.map-header strong {
+  color: #333;
+  text-transform: capitalize;
+}
+
+.map-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zone-count {
+  color: #666;
+  font-size: 0.85em;
+}
+
+.clear-markers-button {
+  padding: 4px 12px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.8em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clear-markers-button:hover {
+  background-color: #d32f2f;
+}
+
+.clear-markers-button:active {
+  background-color: #b71c1c;
+}
+
+.transformation-badge {
+  color: #4caf50;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  cursor: default;
+}
+
+.map-wrapper-marking {
+  cursor: crosshair;
+  outline: 2px solid #4a90e2;
+  outline-offset: -2px;
+}
+
+.map-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 600px;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  margin: 0 auto;
+}
+
+.map-markers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.map-marker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+}
+
+.marker-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #f44336;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.map-marker-pending {
+  opacity: 0.5;
+}
+
+.map-marker-placed {
+  opacity: 1;
+}
+
+.map-marker-auto .marker-dot {
+  background-color: #4a90e2;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(74, 144, 226, 0.4);
+}
+
+.map-marker-auto:hover .marker-dot {
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.3), 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.map-marker:hover .marker-dot {
+  transform: scale(1.5);
+  z-index: 10;
+  box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.3), 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.map-zone-list {
+  padding: 12px;
+  background-color: #f9f9f9;
+  border-top: 1px solid #ddd;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zone-marker-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  font-size: 0.85em;
+}
+
+.zone-marker-item:hover {
+  background-color: #f0f7ff;
+  border-color: #4a90e2;
+}
+
+.zone-marker-item.zone-marker-placed {
+  background-color: #e8f5e9;
+  border-color: #4caf50;
+}
+
+.zone-marker-item.zone-marker-active {
+  background-color: #e3f2fd;
+  border-color: #4a90e2;
+  border-width: 2px;
+  font-weight: 600;
+}
+
+.zone-marker-icon {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #4caf50;
+  min-width: 16px;
+  text-align: center;
+}
+
+.zone-marker-item:not(.zone-marker-placed) .zone-marker-icon {
+  color: #999;
+}
+
+.zone-marker-label {
+  color: #333;
+  font-weight: 500;
+}
+
+.zone-marker-coords {
+  color: #666;
+  font-size: 0.9em;
+  font-family: monospace;
+}
+
+.zone-marker-hint {
+  color: #4a90e2;
+  font-size: 0.8em;
+  font-style: italic;
+  margin-left: auto;
+}
+
+.map-placeholder {
+  padding: 16px;
+  text-align: center;
+  color: #666;
+  background-color: #f9f9f9;
+}
+
+.zone-info {
+  margin-top: 12px;
+  text-align: left;
+  font-size: 0.85em;
+}
+
+.zone-detail {
+  margin: 8px 0;
+  padding: 8px;
+  background-color: white;
+  border-radius: 4px;
+  border-left: 3px solid #4a90e2;
+}
+
+.zone-detail strong {
+  color: #333;
+}
+
+.kappa-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: #ff6b6b;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 600;
 }
 
 .no-tasks-message {
@@ -290,5 +746,928 @@ h1 {
   background: white;
   border-radius: 8px;
   border: 1px solid #ddd;
+}
+
+.import-export-button-header,
+.mark-active-button {
+  padding: 8px 16px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.import-export-button-header:hover,
+.mark-active-button:hover {
+  background-color: #357abd;
+}
+
+.import-export-button-header:active,
+.mark-active-button:active {
+  background-color: #2a5f8f;
+}
+
+.mark-active-button {
+  background-color: #28a745;
+}
+
+.mark-active-button:hover {
+  background-color: #218838;
+}
+
+.mark-active-button:active {
+  background-color: #1e7e34;
+}
+
+/* Log Importer Modal Styles */
+.log-importer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.log-importer-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-importer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.log-importer-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+  color: #333;
+}
+
+.log-importer-close {
+  background: none;
+  border: none;
+  font-size: 2em;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.log-importer-close:hover {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.log-importer-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.log-importer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.log-importer-label {
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95em;
+}
+
+.log-importer-input {
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.log-importer-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.log-importer-file-info {
+  padding: 8px 12px;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.log-importer-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.log-importer-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.log-importer-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.log-importer-button-primary {
+  background-color: #4a90e2;
+  color: white;
+}
+
+.log-importer-button-primary:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+.log-importer-button-apply {
+  background-color: #28a745;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.log-importer-button-apply:hover {
+  background-color: #218838;
+}
+
+.log-importer-error {
+  padding: 12px;
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 6px;
+  color: #c33;
+  font-size: 0.9em;
+}
+
+.log-importer-results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.log-importer-results h3 {
+  margin: 0;
+  font-size: 1.2em;
+  color: #333;
+}
+
+.log-importer-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.log-importer-new-completions {
+  font-weight: 600;
+  color: #28a745;
+  margin-top: 4px;
+}
+
+.log-importer-completed-list {
+  padding: 12px;
+  background-color: #f0f8ff;
+  border-radius: 6px;
+  border: 1px solid #d0e8ff;
+}
+
+.log-importer-completed-list h4 {
+  margin: 0 0 8px 0;
+  font-size: 1em;
+  color: #333;
+}
+
+.log-importer-completed-list ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #666;
+}
+
+.log-importer-completed-list li {
+  margin: 4px 0;
+}
+
+.log-importer-no-changes {
+  padding: 12px;
+  background-color: #fff9e6;
+  border: 1px solid #ffe6b3;
+  border-radius: 6px;
+  color: #856404;
+  font-size: 0.9em;
+}
+
+.log-importer-apply-section {
+  margin-top: 8px;
+}
+
+.log-importer-checkbox-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.log-importer-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.log-importer-checkbox-help {
+  font-size: 0.85em;
+  color: #666;
+  margin-left: 26px;
+  font-style: italic;
+}
+
+.log-importer-matched-list {
+  padding: 12px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.log-importer-matched-list h4 {
+  margin: 0 0 12px 0;
+  font-size: 1em;
+  color: #333;
+}
+
+.log-importer-matched-quests {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.log-importer-matched-quest {
+  padding: 10px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  border-left: 3px solid #4a90e2;
+}
+
+.log-importer-matched-quest.already-complete {
+  background-color: #f0f8f0;
+  border-left-color: #4caf50;
+  opacity: 0.7;
+}
+
+.log-importer-matched-quest.will-be-marked {
+  background-color: #fff9e6;
+  border-left-color: #ff9800;
+}
+
+.log-importer-quest-name {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.log-importer-quest-trader {
+  font-size: 0.85em;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.log-importer-quest-status {
+  font-size: 0.8em;
+  color: #999;
+  font-style: italic;
+}
+
+.log-importer-quest-status.will-mark {
+  color: #ff9800;
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* Ensure all text in modal is visible */
+.log-importer-modal,
+.log-importer-modal * {
+  color: inherit;
+}
+
+.log-importer-modal h2,
+.log-importer-modal h3,
+.log-importer-modal h4 {
+  color: #333;
+}
+
+.log-importer-modal div,
+.log-importer-modal span,
+.log-importer-modal p {
+  color: #333;
+}
+
+.log-importer-stats div {
+  color: #666;
+}
+
+.log-importer-checkbox-label span {
+  color: #333;
+}
+
+.log-importer-file-help {
+  font-size: 0.85em;
+  color: #666;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.log-importer-file-list {
+  margin: 8px 0;
+  padding-left: 20px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.log-importer-file-list li {
+  margin: 4px 0;
+}
+
+.log-importer-progress {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #f0f8ff;
+  border-radius: 6px;
+  border: 1px solid #d0e8ff;
+}
+
+.log-importer-progress-text {
+  font-size: 0.9em;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.log-importer-progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.log-importer-progress-fill {
+  height: 100%;
+  background-color: #4a90e2;
+  transition: width 0.3s ease;
+}
+
+/* Task Search Dialog Styles */
+.task-search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.task-search-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.task-search-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+  color: #333;
+}
+
+.task-search-close {
+  background: none;
+  border: none;
+  font-size: 2em;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.task-search-close:hover {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.task-search-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.task-search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-search-label {
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95em;
+}
+
+.task-search-input {
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: border-color 0.2s ease;
+}
+
+.task-search-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.task-search-help {
+  font-size: 0.85em;
+  color: #666;
+  font-style: italic;
+}
+
+.task-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-search-results h3 {
+  margin: 0;
+  font-size: 1.1em;
+  color: #333;
+}
+
+.task-search-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.task-search-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: white;
+}
+
+.task-search-item:hover {
+  border-color: #4a90e2;
+  background-color: #f0f8ff;
+}
+
+.task-search-item.active {
+  border-color: #28a745;
+  background-color: #f0f8f0;
+}
+
+.task-search-item.complete {
+  opacity: 0.7;
+}
+
+.task-search-item.failed {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.task-search-item-checkbox {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-search-item-checkbox input {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.task-search-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-search-item-name {
+  font-weight: 500;
+  color: #333;
+  font-size: 1em;
+}
+
+.task-search-item-trader {
+  font-size: 0.85em;
+  color: #666;
+}
+
+.task-search-item-status {
+  font-size: 0.8em;
+  font-weight: 500;
+  color: #28a745;
+}
+
+.task-search-no-results {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+.task-search-active-section {
+  padding: 12px;
+  background-color: #f0f8f0;
+  border-radius: 6px;
+  border: 1px solid #d0e8d0;
+}
+
+.task-search-active-section h3 {
+  margin: 0 0 12px 0;
+  font-size: 1em;
+  color: #333;
+}
+
+.task-search-active-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-search-active-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: white;
+  border: 1px solid #28a745;
+  border-radius: 20px;
+  font-size: 0.9em;
+  color: #333;
+}
+
+.task-search-remove-btn {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  font-size: 1.2em;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.task-search-remove-btn:hover {
+  background-color: #fee;
+}
+
+.task-search-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.task-search-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-search-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-search-button-primary {
+  background-color: #28a745;
+  color: white;
+  flex: 1;
+  min-width: 200px;
+}
+
+.task-search-button-primary:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+.task-search-button-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.task-search-button-secondary:hover {
+  background-color: #5a6268;
+}
+
+/* Import/Export Dialog Styles */
+.import-export-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.import-export-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.import-export-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.import-export-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+  color: #333;
+}
+
+.import-export-close {
+  background: none;
+  border: none;
+  font-size: 2em;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.import-export-close:hover {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.import-export-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.import-export-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.import-export-section h3 {
+  margin: 0;
+  font-size: 1.2em;
+  color: #333;
+}
+
+.import-export-description {
+  margin: 0;
+  color: #666;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.import-export-label {
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95em;
+}
+
+.import-export-input {
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.import-export-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.import-export-file-help {
+  font-size: 0.85em;
+  color: #666;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.import-export-help {
+  font-size: 0.85em;
+  color: #999;
+  font-style: italic;
+}
+
+.import-export-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.import-export-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.import-export-button-primary {
+  background-color: #4a90e2;
+  color: white;
+}
+
+.import-export-button-primary:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+.import-export-button-apply {
+  background-color: #28a745;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.import-export-button-apply:hover {
+  background-color: #218838;
+}
+
+.import-export-divider {
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 8px 0;
+}
+
+.import-export-preview {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.import-export-preview h4 {
+  margin: 0 0 12px 0;
+  font-size: 1em;
+  color: #333;
+}
+
+.import-export-preview h5 {
+  margin: 12px 0 8px 0;
+  font-size: 0.95em;
+  color: #555;
+}
+
+.import-export-preview-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.import-export-warning {
+  color: #ff9800;
+  font-weight: 500;
+}
+
+.import-export-preview-list {
+  margin-top: 12px;
+}
+
+.import-export-preview-list ul {
+  margin: 8px 0;
+  padding-left: 20px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.import-export-preview-list li {
+  margin: 4px 0;
+}
+
+.import-export-error {
+  padding: 12px;
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 6px;
+  color: #c33;
+  font-size: 0.9em;
+}
+
+.import-export-success {
+  padding: 12px;
+  background-color: #efe;
+  border: 1px solid #cfc;
+  border-radius: 6px;
+  color: #3c3;
+  font-size: 0.9em;
 }
 

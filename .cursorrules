@@ -1,0 +1,6 @@
+# Cursor Rules for Trakov Project
+
+## Testing
+
+Tests are configured to run in non-watch mode by default (configured in `vite.config.js`). This prevents commands from hanging. If you need to run tests in watch mode, use `npm test -- --watch`.
+
